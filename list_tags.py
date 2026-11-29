@@ -119,6 +119,7 @@ def read_header(path):
 def read_metadata_fast(reader, path):
     """Parse only the tags and status of a Markdown file, the Pelican way."""
     from markdown import Markdown
+    from pelican.readers import _filter_discardable_metadata
 
     reader._source_path = path
     reader._md = Markdown(**reader.settings['MARKDOWN'])
@@ -126,7 +127,9 @@ def read_metadata_fast(reader, path):
     meta = {name: value for name, value in getattr(reader._md, 'Meta',
                                                      {}).items()
             if name.lower() in ('tags', 'status')}
-    return reader._parse_metadata(meta)
+    # Empty values (e.g. a bare "Tags:") come back as Pelican's _DISCARD
+    # sentinel; drop them as Readers.read_file() does.
+    return _filter_discardable_metadata(reader._parse_metadata(meta))
 
 
 def collect_tags(content_dir, settings, statuses=None, full=False):
