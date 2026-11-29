@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="utf-8" />
+          <title>Advent calendar | A notch above a monkey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.querySelector('meta[name="color-scheme"]').content=t}catch(e){}</script>
+<style>:root{--blue:#30303c;--cream:#fbf8e9;--red:#980000;--orange:#ffb665;color-scheme:light;--paper:var(--cream);--ink:var(--blue);--link:var(--red);--footer-link:var(--orange);--when-light:block;--when-dark:none}@media (prefers-color-scheme:dark){:root:not(:has(>head>meta[name="color-scheme"][content="light"])){color-scheme:dark;--paper:var(--blue);--ink:var(--cream);--link:var(--orange);--footer-link:var(--red);--when-light:none;--when-dark:block}}:root:has(>head>meta[name="color-scheme"][content="dark"]){color-scheme:dark;--paper:var(--blue);--ink:var(--cream);--link:var(--orange);--footer-link:var(--red);--when-light:none;--when-dark:block}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:300 1.125rem/1.333333 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-wrap:break-word}h1,h2,h3,h4,h5,h6{margin:1.5em 0;font-size:1.777777em;font-weight:200;line-height:1.5;text-wrap:balance}p,li,dd,blockquote{text-wrap:pretty}a{color:var(--link);text-decoration:none;text-underline-offset:.15em;&:hover{text-decoration:underline}& img{margin-top:6px}}img{max-width:100%}.envelope{position:relative;width:min(60em,100% - 2em);margin:2em auto 0;padding-bottom:8em}aside .photo,.error img,.imageR img,.imageL img,.aligncenter img,img.aligncenter{padding:3px;background:var(--cream);border:1px solid var(--blue)}:is(.post,.posts) header h1{border-bottom:1px solid var(--ink)}body>footer{position:fixed;bottom:0;width:100%;min-height:6em;padding:.5em 1em 0;font-size:.8em;text-align:center;background:var(--ink);color:var(--paper);& a{color:var(--footer-link)}& ul{list-style:none;margin:0;padding:0}& li{margin:.25em 0}}body>footer :is(.mini-logo,.theme-switch){vertical-align:middle}body>footer .mini-logo{display:inline-block;& img{margin:0}& .on-light{display:var(--when-light)}& .on-dark{display:var(--when-dark)}}.theme-switch{display:inline-flex;margin-left:.5em;border:1px solid var(--footer-link);border-radius:13px;&[hidden]{display:none}& button{width:30px;height:24px;padding:0;border:0;border-radius:12px;background:none;color:var(--footer-link);cursor:pointer}& [aria-pressed="true"]{background:var(--footer-link);color:var(--ink);cursor:default}& svg{width:16px;height:16px;vertical-align:middle}}:root{--logo-fade:120ms;--theme-fade:200ms}body>footer .mini-logo{view-transition-name:theme-logo}::view-transition-old(root),::view-transition-new(root){animation-delay:var(--logo-fade);animation-duration:var(--theme-fade)}::view-transition-old(theme-logo){animation:theme-logo-out var(--logo-fade) ease-in both}::view-transition-new(theme-logo){animation:theme-logo-in var(--logo-fade) ease-out calc(var(--logo-fade) + var(--theme-fade)) both}@keyframes theme-logo-out{to{opacity:0}}@keyframes theme-logo-in{from{opacity:0}}@media (width>=600px){body>footer{min-height:3em;text-align:left;& ul{display:inline-block}& li{display:inline-block;margin:.5em 2em 0 0}}body>footer :is(.mini-logo,.theme-switch){float:right}.theme-switch{margin:3px 1em 0 0}}.about{& h1{margin:0}& h2{margin-bottom:0}& p{margin:1.333333em 0}}aside{margin-bottom:2.666666em;& .photo{max-height:11.2em;margin:0 1em 8px 0}& ul{display:flow-root;list-style:none;margin:0 0 1.333333em;padding:0}& p{margin:0}}.elsewhere-links{padding-left:.5em;&>li{margin:.25em 8px 0 .1em;list-style-type:'- '}}@media (width>=600px){aside{float:right;width:30%}.about{width:62%}}body>header h1{font-size:1em;margin:0;padding:.666666em 1em;line-height:1}.post-text :is(h2,h3){margin:1em 0;font-size:1.333333em;line-height:1}.post{& .entry-title{margin:1.3333333em 0 0}& p{margin:1.333333em 0}}.post-info{& ul{list-style:none;margin:0 0 2.666666em;padding:0}& li{font-variant:small-caps}}@media (width>=600px){.post-info{float:right;width:30%;& ul{margin-bottom:0}}.post .post-text,#isso-thread{width:62%}.post p:first-child{margin-top:0}}.posts h1{margin-bottom:0}.colophon{& h1{margin-top:0;font-size:1em;font-weight:300;line-height:1.333333;font-variant:small-caps}& ul{list-style:none;margin:1.333333em 0;padding:0}}.posts{& .entry-title{margin:2.666666em 0 0;font-size:1.333333em;line-height:1}& p{margin:1.333333em 0}& .paginator{margin-top:2.666666em;padding-left:0;text-align:center}}.post-metadata{& ul{margin:1.333333em 0;padding-left:0;opacity:.8}& li{display:inline-block;font-style:italic}}.paginator li{display:inline-block;margin:0 .5em}@media (width>=600px){.colophon{float:right;width:30%}.hentry{width:62%}nav + .hentry .entry-title{margin-top:0}}.imageR img{float:right;margin:.7em 0 .7em 1.5em}.imageL img{float:left;margin:.7em 1.5em .7em 0}.zemanta-related-title{font-size:1em;margin:2.8em 0 0}.aligncenter{text-align:center;max-width:100%}ol.code{padding:5px;border:1px solid var(--ink);font:95%/110% "Andale Mono",Courier,monospace;text-align:left;& code{font:98%/110% "Andale Mono",Courier,monospace}}.code li{&.tab1{padding-left:1em}&.tab2{padding-left:2em}&.tab3{padding-left:3em}&.download,&:nth-last-child(2){list-style-type:none}}.highlight pre{overflow:auto}</style>
+<link rel="icon" href="/articles/theme/favicon/favicon.ico">
+<link rel="icon" type="image/png" href="/articles/theme/favicon/favicon-196x196.png" sizes="196x196">
+<link rel="icon" type="image/png" href="/articles/theme/favicon/favicon-128.png" sizes="128x128">
+<link rel="icon" type="image/png" href="/articles/theme/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/articles/theme/favicon/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/articles/theme/favicon/favicon-16x16.png" sizes="16x16">
+<link rel="apple-touch-icon-precomposed" sizes="152x152" href="/articles/theme/favicon/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/articles/theme/favicon/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon-precomposed" sizes="120x120" href="/articles/theme/favicon/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="/articles/theme/favicon/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon-precomposed" sizes="76x76" href="/articles/theme/favicon/apple-touch-icon-76x76.png">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="/articles/theme/favicon/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon-precomposed" sizes="60x60" href="/articles/theme/favicon/apple-touch-icon-60x60.png">
+<link rel="apple-touch-icon-precomposed" sizes="57x57" href="/articles/theme/favicon/apple-touch-icon-57x57.png">
+<meta name="application-name" content="Marko Samastur">
+<meta name="msapplication-TileColor" content="#FBF8E9">
+<meta name="msapplication-TileImage" content="/articles/theme/favicon/mstile-144x144.png">
+<meta name="msapplication-square70x70logo" content="/articles/theme/favicon/mstile-70x70.png">
+<meta name="msapplication-square150x150logo" content="/articles/theme/favicon/mstile-150x150.png">
+<meta name="msapplication-wide310x150logo" content="/articles/theme/favicon/mstile-310x150.png">
+<meta name="msapplication-square310x310logo" content="/articles/theme/favicon/mstile-310x310.png">
+        <link href="/articles/feeds/atom.xml" type="application/atom+xml" rel="alternate" title="A notch above a monkey Full Atom Feed" />
+        <link href="/articles/feeds/rss.xml" type="application/rss+xml" rel="alternate" title="A notch above a monkey Full RSS Feed" />
+        <link href="/articles/feeds/{slug}.atom.xml" type="application/atom+xml" rel="alternate" title="A notch above a monkey Categories Atom Feed" />
+
+
+
+    <meta name="tags" contents="css" />
+    <meta name="tags" contents="web development" />
+
+</head>
+
+<body>
+<header id="banner" class="body">
+    <h1><a href="./">A notch above a monkey</a> &raquo; Advent calendar</h1>
+</header><!-- /#banner -->
+
+<section class="envelope">
+    <article class="post">
+        <header class="entry-title">
+            <h1 class="entry-title">Advent calendar</h1>
+         
+        </header>
+
+        <footer class="post-info">
+            <ul>
+                <li class="by">Written by: <a href="/">Marko Samastur</a></li>
+                <li class="published">Published on: <time datetime="2026-11-29T20:20:00+01:00" pubdate>Sun 29 November 2026</time></li>
+                <li class="categories">Category: Catchall, Web
+                </li>
+            </ul>
+
+        </footer><!-- /.post-info -->
+
+        <div class="post-text">
+            <p>I started creating digital advent calendars for my loved ones a few years ago, but missed the last couple of years because we were travelling. I would collect or create interesting content. For the first 24 days of December they could open that day's window or a previous one and see a small surprise.</p>
+<p>My visual design skills are limited, so I was always bothered by my calendar's look. This year I finally got around to improving it with the help of AI, which wrote most of the code and especially the SVGs.</p>
+<p>I did spend a lot of time getting houses to work exactly as I wanted. There are 24 days to cover, which can be divided by 2, 3, 4, 6 and 8. So depending on your viewport size, you may see 1, 2, 3, 4 or 6 houses (8 would be visually unbalanced). It is also not difficult to do with (sub)grid and custom properties.</p>
+<p>The other thing I wanted to mimic from advent calendars one buys in shops is the random order of windows. I specifically wanted the order in HTML to be correct and make just the visual order random, as I think otherwise it would just suffer from poor accessibility. I did not manage to get it working with CSS's <code>random()</code> function, but it is also not yet widely available, so I don't feel disappointed.</p>
+<p>It is probably a bit late for this year, but here it is, free to customise and use:</p>
+<p class="codepen" data-height="500" data-pen-title="Advent Calendar" data-version="2" data-default-tab="result" data-slug-hash="NPpQMaw" data-user="markos" style="height: 500px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+  <span>See the Pen <a href="https://codepen.io/editor/markos/pen/01a1e91b-7053-7a41-8c02-259bb395125e">
+  Advent Calendar</a> by Marko Samastur (<a href="https://codepen.io/markos">@markos</a>)
+  on <a href="https://codepen.io">CodePen</a>.</span>
+</p>
+<script async src="https://public.codepenassets.com/embed/index.js"></script>
+        </div><!-- /.entry-content -->
+
+				<script data-isso="https://comments.gaivo.net/" src="https://comments.gaivo.net/js/embed.min.js"></script>
+        <div id="isso-thread"></div>
+        <noscript>Please enable JavaScript to view the comments.</noscript>
+    </article>
+</section>
+
+<footer>
+    <ul>
+        <li>&copy; 2005-2026 Marko Samastur</li>
+        <li><a href="./privacy-policy.html">Privacy policy</a></li>
+        <li><a href="/articles/feeds/rss.xml" rel="alternate" title="A notch above a monkey Full RSS Feed">Entries feed</a></li>
+    </ul>
+    <a href="/" class="mini-logo"><img class="on-light" src="./theme/img/markos_dark_small_bg.png" width="97" height="32" alt="Back to homepage"><img class="on-dark" src="./theme/img/markos_light_small_bg.png" width="97" height="32" alt="Back to homepage"></a>
+    <div class="theme-switch" role="group" aria-label="Colour theme" hidden>
+        <button type="button" value="light" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" value="dark" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.1A8.5 8.5 0 1 1 9.9 3.5a6.7 6.7 0 0 0 10.6 10.6z"/></svg></button>
+    </div>
+</footer>
+<script>(function () {
+var meta = document.querySelector('meta[name="color-scheme"]'),
+group = document.querySelector('.theme-switch'),
+buttons = group.querySelectorAll('button'),
+system = matchMedia('(prefers-color-scheme: dark)'),
+reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function valid(theme) {
+return theme === 'light' || theme === 'dark' ? theme : null;
+}
+function systemTheme() {
+return system.matches ? 'dark' : 'light';
+}
+function shownTheme() {
+return valid(meta.content) || systemTheme();
+}
+function update() {
+var shown = shownTheme(), os = systemTheme(), i, button;
+for (i = 0; i < buttons.length; i++) {
+button = buttons[i];
+button.setAttribute('aria-pressed', button.value === shown);
+button.title = button.getAttribute('aria-label') +
+(button.value === os ? ' (system default)' : '');
+}
+}
+function apply(theme) {
+meta.content = valid(theme) || 'light dark';
+update();
+}
+group.addEventListener('click', function (e) {
+var button = e.target.closest('button'),
+to = button && button.value,
+override = to === systemTheme() ? null : to;
+if (!to || to === shownTheme()) {
+return;
+}
+try {
+if (override) {
+localStorage.setItem('theme', override);
+} else {
+localStorage.removeItem('theme');
+}
+} catch (err) {
+}
+if (document.startViewTransition && !reducedMotion.matches) {
+document.startViewTransition(function () {
+apply(override);
+});
+} else {
+apply(override);
+}
+});
+addEventListener('storage', function (e) {
+if (e.key === 'theme' || e.key === null) {
+apply(e.newValue);
+}
+});
+system.addEventListener('change', update);
+update();
+group.hidden = false;
+})();</script></body>
+</html>
