@@ -65,6 +65,15 @@ the server, uploading `htaccess` as `.htaccess`. The blog's `articles/`
 directory is excluded and never touched. Pass `-n` for a dry run; remote files
 are only removed when `--delete` is given.
 
+Both the homepage and the blog can go to either server. Pick it with `TARGET`
+(default `vimes`):
+
+```sh
+TARGET=zen ./deploy_root.sh                  # zen.si:/srv/markos.gaivo.net/public
+(cd articles && make rsync_upload TARGET=zen) # .../public/articles
+TARGET=vimes ./deploy_root.sh                # vimes.neko.si:/home/markos/gaivo
+```
+
 ## Sitemap
 
 `build_sitemap.py` writes `root/sitemap.xml` with the homepage and every

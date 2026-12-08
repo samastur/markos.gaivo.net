@@ -13,10 +13,22 @@ FTP_HOST=localhost
 FTP_USER=anonymous
 FTP_TARGET_DIR=/
 
-SSH_HOST=vimes.neko.si
-SSH_PORT=22
-SSH_USER=markos
-SSH_TARGET_DIR=/home/markos/gaivo/articles
+# Deploy target: make rsync_upload TARGET=zen (default: vimes)
+TARGET?=vimes
+ifeq ($(TARGET), zen)
+SSH_HOST?=zen.si
+SSH_TARGET_DIR?=/srv/markos.gaivo.net/public/articles
+else ifeq ($(TARGET), vimes)
+SSH_HOST?=vimes.neko.si
+SSH_TARGET_DIR?=/home/markos/gaivo/articles
+else
+$(error Unknown TARGET '$(TARGET)' (use zen or vimes))
+endif
+# Empty SSH_PORT: use the port from ~/.ssh/config
+SSH_PORT?=
+SSH_OPT=$(if $(SSH_PORT),-p $(SSH_PORT))
+SCP_OPT=$(if $(SSH_PORT),-P $(SSH_PORT))
+SSH_USER?=markos
 
 S3_BUCKET=my_s3_bucket
 
@@ -73,10 +85,10 @@ publish:
 	$(PELICAN) $(INPUTDIR) -o $(OUTPUTDIR) -s $(PUBLISHCONF) $(PELICANOPTS)
 
 ssh_upload: publish
-	scp -P $(SSH_PORT) -r $(OUTPUTDIR)/* $(SSH_USER)@$(SSH_HOST):$(SSH_TARGET_DIR)
+	scp $(SCP_OPT) -r $(OUTPUTDIR)/* $(SSH_USER)@$(SSH_HOST):$(SSH_TARGET_DIR)
 
 rsync_upload: publish
-	rsync -e "ssh -p $(SSH_PORT)" -P -rvzc --delete $(OUTPUTDIR)/ $(SSH_USER)@$(SSH_HOST):$(SSH_TARGET_DIR) --cvs-exclude
+	rsync -e "ssh $(SSH_OPT)" -P -rvzc --delete $(OUTPUTDIR)/ $(SSH_USER)@$(SSH_HOST):$(SSH_TARGET_DIR) --cvs-exclude
 
 dropbox_upload: publish
 	cp -r $(OUTPUTDIR)/* $(DROPBOX_DIR)
